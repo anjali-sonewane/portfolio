@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+         <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+           <title>Anjali Sonewane</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #f0f0f0; 
+            font-family: 'Roboto', sans-serif; 
+        }
+        .a4-container {
+            width: 210mm; 
+            min-height: 297mm; 
+            background-color: #ffffff;
+            margin: 20px auto;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+        }
+
+        :root {
+            --primary-bg: #f8bbd0; 
+            --text-dark: #2c3e50; 
+            --text-light: #546e7a;
+            --accent-color: #d81b60; 
+            --border-color: #bdbdbd;
+        }
+        .sidebar {
+            width: 35%; 
+            background-color: var(--primary-bg);
+            padding: 40px; 
+            box-sizing: border-box;
+            color: var(--text-dark);
+        }
+        .main-content {
+            width: 65%;
+            padding: 40px; 
+            box-sizing: border-box;
+        }
+
+        .custom-hr {
+            border: none;
+            height: 2px; 
+            background-color: rgba(0, 0, 0, 0.25); 
+            margin: 15px 0;
+        }
+        .main-hr {
+            height: 3px; 
+            background-color: var(--accent-color);
+            margin: 15px 0 25px 0;
+            opacity: 0.9;
+        }
+        
+        .profile-img-wrap {
+            width: 220px; 
+            height: 220px; 
+            border-radius: 100%;
+            overflow: hidden;
+            border: 4px solid #ffffff; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+            margin-bottom: 25px; 
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .sidebar .section-title {
+            font-size: 1.2rem; 
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-top: 25px; 
+            margin-bottom: 15px; 
+            padding-bottom: 5px;
+            color: var(--text-dark); 
+        }
+        .sidebar .list-unstyled li {
+            font-size: 1rem; 
+            line-height: 2; 
+            display: flex;
+            align-items: flex-start;
+        }
+        .sidebar .list-unstyled i {
+            width: 20px; 
+            text-align: center;
+            margin-right: 10px;
+            color: var(--accent-color);
+            padding-top: 3px;
+        }
+        
+        .social-icons a {
+            font-size: 1.6rem;
+            margin-right: 18px;
+            color: var(--accent-color);
+        }
+
+        .main-header h1 {
+            font-family: 'Playfair Display', serif; 
+            font-size: 3.2rem; 
+            color: var(--accent-color);
+            margin-bottom: 0px;
+        }
+        .main-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        .main-content .section-title {
+            font-size: 1.4rem; 
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--accent-color);
+            margin-top: 30px; 
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .main-content .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50px; 
+            height: 3px; 
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .qualification-buttons .btn {
+            background-color: var(--text-light);
+            color: #ffffff;
+            border: none;
+            font-weight: 500;
+        }
+        .qualification-buttons .btn.active {
+            background-color: var(--accent-color);
+        }
+        
+        .sem-buttons .btn {
+            background-color: #f0f0f0; 
+            border: 1px solid var(--border-color);
+            color: var(--text-dark);
+            margin-right: 8px;
+            margin-bottom: 5px;
+            font-size: 0.9rem;
+        }
+        .sem-buttons .btn.active {
+            background-color: var(--accent-color);
+            color: #ffffff;
+            border-color: var(--accent-color);
+        }
+
+        .details-content {
+            border: 2px solid var(--accent-color); 
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+            background-color: #ffffff;
+            display: none; 
+            position: relative;
+        }
+        .marksheet-table th, .marksheet-table td {
+            font-size: 1rem; 
+            padding: 10px;
+            text-align: center;
+        }
+        .marksheet-table thead {
+            background-color: var(--primary-bg); 
+        }
+    </style>
+</head>
+<body>
+
+    <div class="a4-container">
+        
+        <div class="sidebar">
+            <div class="text-center">
+                <div class="profile-img-wrap d-inline-block">
+                    <a href="https://imgbb.com/">
+                        <img src="https://i.ibb.co/xtFjcK9C/Cropped-circle-image-1.png" alt="Cropped_circle_image (1)" border="0"></a>
+                </div>
+            </div>
+            <hr class="custom-hr">
+
+            <h2 class="section-title">Contact</h2>
+            <ul class="list-unstyled">
+                <li><i class="fas fa-envelope"></i> anjalisonewane4@gmail.com</a></li>
+                <li><i class="fas fa-phone"></i> 762508498</li>
+                 <li><i class="fab fa-github"></i>
+             <a href="https://github.com/anjali-sonewane" target="_blank">https://github.com/anjali-sonewane</a></li>
+             <li><i class="fab fa-linkedin"></i> 
+        <a href="https://www.linkedin.com/in/anjali-sonewane-5a241b34a" target="_blank">https://www.linkedin.com/in/anjali-sonewane-5a241b34a</a></li>
+</ul>
+            </ul>
+            <hr class="custom-hr">
+
+            <h2 class="section-title">Social Media</h2>
+            <div class="social-icons">
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+            </div>
+            <hr class="custom-hr">
+
+            <h2 class="section-title">Skill</h2>
+            <ul class="list-unstyled skills-list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript (JS)</li>
+                <li>Bootstrap</li>
+                <li>jQuery</li>
+                <li>PHP</li>
+            </ul>
+            <hr class="custom-hr">
+
+            <h2 class="section-title">Address</h2>
+            <address class="text-muted" style="font-size: 1rem; line-height: 1.6;">
+                At.Dongargoan, Tah.Tirora, Dist.Gondia <br>
+                City.Nagpur,Maharashtra- 441911
+            </address>
+        </div>
+
+        <div class="main-content">
+            <header class="main-header">
+                <h1>ANJALI SONEWANE</h1>
+                <p>Innovative Web Developer | BCA Final Year | Front-end Enthusiast</p>
+            </header>
+            <hr class="main-hr">
+
+            <section class="mb-4">
+                <h2 class="section-title">About Us</h2>
+                <p style="font-size: 1rem; line-height: 1.6; margin-bottom: 0;">
+                    A dedicated and results-driven BCA final year student with a strong foundation in 
+                    core Web Development technologies (HTML, CSS, JavaScript, PHP). 
+                    I am eager to apply my analytical skills and coding knowledge to build innovative, efficient, and scalable 
+                    web applications in a dynamic professional environment.
+                </p>
+            </section>
+            <hr class="custom-hr">
+
+            <section class="mb-4">
+                <h2 class="section-title">Qualification</h2>
+                
+                <div class="qualification-buttons mb-3">
+                    <button class="btn btn-sm" data-qual="10th">10th</button>
+                    <button class="btn btn-sm" data-qual="12th">12th</button>
+                    <button class="btn btn-sm active" data-qual="bca">BCA</button>
+                </div>
+
+                <div class="details-content" id="qualification-details" style="display: block;">
+                    <span class="close-btn-custom">&times;</span>
+                    
+                    <div id="qual-10th" class="marksheet-area" style="display: none;">
+                        <h6 class="text-dark fw-bold mb-3">10th Standard</h6>
+                        <table class="table table-bordered marksheet-table">
+                            <thead><tr><th>Exam Type</th><th>Board/University</th><th>Percentage (%)</th></tr></thead>
+                            <tbody>
+                                <tr><td>SSC</td><td>Maharashtra State Board</td><td>80.20%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="qual-12th" class="marksheet-area" style="display: none;">
+                        <h6 class="text-dark fw-bold mb-3">12th Standard</h6>
+                        <table class="table table-bordered marksheet-table">
+                            <thead><tr><th>Exam Type</th><th>Board/University</th><th>Percentage (%)</th></tr></thead>
+                            <tbody>
+                                <tr><td>HSC</td><td>Maharashtra State Board</td><td>78.67%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div id="qual-bca" class="marksheet-area">
+                        <h6 class="text-dark fw-bold mb-3">BCA Semesters Percentage</h6>
+                        <div class="sem-buttons mb-3">
+                            <button class="btn btn-sm" data-sem="1">Sem 1</button>
+                            <button class="btn btn-sm" data-sem="2">Sem 2</button>
+                            <button class="btn btn-sm" data-sem="3">Sem 3</button>
+                            <button class="btn btn-sm" data-sem="4">Sem 4</button>
+                        </div>
+                        
+                        <div id="sem-marksheet-display">
+                            <p class="text-muted small">Select a semester percentage.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <hr class="custom-hr">
+
+            <section>
+                <h2 class="section-title">Experience</h2>
+                
+                <div class="collapsible-header" data-target="experience-psk">
+                    <span>PSK Technologies Pvt. Ltd.</span>
+                    <i class="fas fa-chevron-down" style="transition: transform 0.2s;"></i>
+                </div>
+
+                <div class="details-content" id="experience-psk">
+                    <span class="close-btn-custom">&times;</span>
+                    <h5 class="text-dark fw-bold mb-1">Web Development Internship</h5>
+                    <p class="text-muted small mb-3">0ct 2025- Present | Nagpur, India</p>
+                    <p class="text-muted small mb-3">duration,45days</p>
+                    <ul class="list-unstyled job-description">
+                        <li><i class="fas fa-check-circle" style="color: var(--accent-color);"></i> Contributed to developing and styling responsive web pages.</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--accent-color);"></i> learn html, css, js, jQuery, bootstrap & react</li>
+                        <li><i class="fas fa-check-circle" style="color: var(--accent-color);"></i> Gained exposure to server-side tasks.</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const semData = {
+                '1': '66%',
+                '2': '62%',
+                '3': '60%',
+                '4': '62%',
+            };
+
+            function createMarksheetTable(percentage, sem) {
+                let html = `<h6 class="text-dark fw-bold mb-3">BCA Semester ${sem} Percentage</h6>`;
+                html += `<table class="table table-bordered marksheet-table table-striped"><thead><tr><th>Semester</th><th>Percentage (%)</th></tr></thead><tbody>`;
+                html += `<tr><td>Sem ${sem}</td><td>${percentage}</td></tr>`;
+                html += `</tbody></table>`;
+                return html;
+            }
+            const qualDetails = document.getElementById('qualification-details');
+            const qualButtons = document.querySelectorAll('.qualification-buttons .btn');
+            const marksheetAreas = document.querySelectorAll('.marksheet-area');
+
+            qualButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetQual = this.getAttribute('data-qual');
+                    
+                    qualButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    marksheetAreas.forEach(area => area.style.display = 'none');
+                    document.getElementById(`qual-${targetQual}`).style.display = 'block';
+
+                    qualDetails.style.display = 'block';
+                });
+            });
+
+            const semButtons = document.querySelectorAll('.sem-buttons .btn');
+            const semDisplayArea = document.getElementById('sem-marksheet-display');
+
+            semButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetSem = this.getAttribute('data-sem');
+
+                    semButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                
+                    semDisplayArea.innerHTML = createMarksheetTable(semData[targetSem], targetSem);
+                });
+            });
+            const expHeader = document.querySelector('.collapsible-header[data-target="experience-psk"]');
+            const expContent = document.getElementById('experience-psk');
+            const expIcon = expHeader.querySelector('i');
+
+            expHeader.addEventListener('click', function() {
+                if (expContent.style.display === 'block') {
+                    expContent.style.display = 'none';
+                    expIcon.style.transform = 'rotate(0deg)';
+                } else {
+                    expContent.style.display = 'block';
+                    expIcon.style.transform = 'rotate(180deg)';
+                }
+            });
+
+            document.querySelectorAll('.close-btn-custom').forEach(button => {
+                button.addEventListener('click', function() {
+                    const parentContent = this.closest('.details-content');
+                    parentContent.style.display = 'none';
+                    
+                    if (parentContent.id === 'experience-psk') {
+                        document.querySelector('.collapsible-header[data-target="experience-psk"] i').style.transform = 'rotate(0deg)';
+                    } else if (parentContent.id === 'qualification-details') {
+                        qualButtons.forEach(btn => btn.classList.remove('active'));
+                        document.querySelector('.qualification-buttons .btn[data-qual="bca"]').classList.add('active');
+                        marksheetAreas.forEach(area => area.style.display = 'none');
+                        document.getElementById('qual-bca').style.display = 'block';
+                        semButtons.forEach(btn => btn.classList.remove('active'));
+                        semDisplayArea.innerHTML = '<p class="text-muted small">Select a semester to view the percentage in **Table Format**.</p>';
+                    }
+                });
+            });
+            
+            document.getElementById('qualification-details').style.display = 'block';
+        });
+    </script>
+</body>
+</html>
